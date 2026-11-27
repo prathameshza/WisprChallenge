@@ -94,7 +94,8 @@ Constraints from the dashboard:
 
 - **50–500 words**
 - **Text only, no uploads** — paste into the form; the `.txt` files here are local drafts.
-- One response per team: teammates can edit/save the draft, but only the lead (you) can submit.
+- One response per team: anyone on the team can edit and save the draft, but **only the lead (you) can submit**. If a teammate saves while you have it open, you'll be asked to reload so nobody's work is overwritten.
+- The page also offers a **Watch the tips video** link before the text box.
 - Tip: speak the answer into **Wispr Flow** to have it typed for you.
 
 **How the AI quality check works:** on submit, an AI reads the idea.
@@ -105,6 +106,17 @@ Constraints from the dashboard:
 - If changes are needed, you get feedback, then edit and resubmit. Passing completes Activity 1 and unlocks Activity 2 (13 Nov per the official schedule).
 
 > Our draft in `Round1/activity1_idea.txt` uses the four labels above verbatim and is **436 words**.
+
+**How our draft maps to the AI check:**
+
+| Check | How the draft addresses it |
+| --- | --- |
+| Real, specific, not empty/joke/gibberish/copy of the question | One concrete task: recording an ASHA home visit into a register and app, with named example inputs. |
+| Voice is essential (most heavily weighted) | "Why voice comes first" argues typing is often not workable at the doorstep — voice is the interface, not an added feature. |
+| How specific the problem is | Names the people (1.2M ASHA workers), place (rural doorsteps), frequency (20–30 visits/day), conditions (sun, one-handed, weak signal). |
+| Step-by-step product behaviour | Five numbered steps: speak → transcript + field extraction + follow-ups → read-back/confirm → timeline + referral badge + offline sync → supervisor view. |
+| 50–500 words | 436 words. |
+| Feedback / resubmit | If the check asks for changes, edit `activity1_idea.txt`, paste again and resubmit; only the lead can submit. |
 
 ### Activity 02 — Prompt 🔒 *(unlocks after Activity 1 is submitted)*
 
