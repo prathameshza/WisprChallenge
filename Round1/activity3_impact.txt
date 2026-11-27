@@ -1,0 +1,13 @@
+Who benefits. Directly: India's 1.2 million ASHA workers and their supervisors (ANMs). Indirectly: the rural families they serve - pregnant women, newborns and children - who rely on the public health system for almost everything.
+
+What changes. An ASHA worker records a visit in about 20 seconds instead of 3-5 minutes of typing, giving her back 1-2 hours a day for actual care. Because the record is captured at the doorstep, in her own words, entries are complete and current instead of reconstructed from memory at night. Danger signs - persistent fever, bleeding, a newborn not gaining weight - are flagged automatically and converted into referrals that cannot be forgotten. Supervisors see real-time coverage instead of stale paperwork, and families get faster escalation and follow-up.
+
+How we would know.
+- Time to log a visit: target under 30 seconds vs a roughly 4-minute typing baseline.
+- Same-day record completeness: target above 90%.
+- Number of danger flags converted into completed referrals.
+- Worker weekly active use and 4-week retention.
+- Supervisor time spent reconciling paperwork.
+- Qualitative: worker interviews on whether the app feels like "talking to a colleague" rather than "filling a form."
+
+Pilot plan. 50 ASHA workers in one block for 4 weeks, with a matched comparison group. Success = a 50% reduction in logging time and a 20-point rise in same-day record completeness.

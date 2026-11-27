@@ -1,0 +1,13 @@
+Prompt for an AI app builder:
+
+Build a working mobile-web prototype called "Asha Saathi" - a voice-first field documentation app for India's ASHA (community health) workers. Goal: a worker should be able to log a home visit entirely by speaking in her own language, with zero form-filling.
+
+Core flow:
+1. Home screen with one very large "Record visit" button, a household list, and a sync-status indicator. Designed for low-literacy users: big text, high contrast, icon-led, minimal taps.
+2. Tap "Record visit" -> mic opens. Worker speaks naturally in Hindi/Bhojpuri, e.g. "Ramlal ke bete ko do din se bukhar hai, beti ka weight nahi badha." Show a live transcript.
+3. On stop, an AI layer extracts structured fields: patient/household name, symptom, duration, pregnancy status, vaccination due, and red-flag danger signs. The app then asks 1-2 clarifying follow-up questions by voice, e.g. "Khasi bhi hai?" / "Bachche ka weight badha hai?"
+4. Show a confirmation card with the structured record, read it aloud, with a prominent "Save" button.
+5. Saved visits appear as a timeline with a red "Urgent referral" badge when danger flags are present. Add a simple supervisor dashboard showing visits completed and pending referrals.
+6. Offline-first: queue records locally, show a "Will sync when online" state, and a "Sync now" button.
+
+Technical notes: use the browser Web Speech API (SpeechRecognition) for capture, with a fallback to a simulated transcript if unsupported. Use an LLM call to parse the transcript into JSON fields and to generate the follow-up questions. Persist records in localStorage. If no API keys are configured, ship a deterministic mock that recognizes a few sample Hindi/Bhojpuri phrases so the demo always works. Warm, trustworthy palette (saffron + teal), Devanagari-friendly typography, Hindi UI labels with English tooltips. Keep it single-page and demo-ready in under 10 minutes.
