@@ -83,16 +83,28 @@ Round 1 has **three activities**, completed in order. Each unlocks the next. All
 
 ### Activity 01 — Idea ✅ *(open now)*
 
-Describe a **voice-first product idea for India**:
+Describe a **voice-first product idea for people in India**. The dashboard asks for four things:
 
-- **who has the problem**, and
-- **why speaking is the way to use it**.
+1. **The problem** — one specific problem people in India face (e.g. paying an electricity bill or booking a clinic visit).
+2. **Who has it, where and how often** — the people, the setting, and how often it hurts.
+3. **The voice-first product** — what people say to it and what it does, step by step.
+4. **Why voice comes first** — why speaking is the main way people would use it, not a feature added on top.
 
 Constraints from the dashboard:
 
 - **50–500 words**
-- **Text only, no uploads**
+- **Text only, no uploads** — paste into the form; the `.txt` files here are local drafts.
+- One response per team: teammates can edit/save the draft, but only the lead (you) can submit.
 - Tip: speak the answer into **Wispr Flow** to have it typed for you.
+
+**How the AI quality check works:** on submit, an AI reads the idea.
+
+- It rejects empty, joke, gibberish or copied-from-the-question text.
+- It weights **whether voice is essential** to using the product most heavily, then **how specific the problem is**.
+- It enforces the **50–500 word** limit.
+- If changes are needed, you get feedback, then edit and resubmit. Passing completes Activity 1 and unlocks Activity 2 (13 Nov per the official schedule).
+
+> Our draft in `Round1/activity1_idea.txt` uses the four labels above verbatim and is **436 words**.
 
 ### Activity 02 — Prompt 🔒 *(unlocks after Activity 1 is submitted)*
 
@@ -168,7 +180,7 @@ Wispr_Scaler/
 
 | File | Purpose | Word count | Status |
 | --- | --- | --- | --- |
-| `Round1/activity1_idea.txt` | **Asha Saathi** — voice-first visit log for India's ASHA health workers (Healthcare track). Covers problem, who has it, why voice fits. | ~310 (within 50–500) | Drafted — submit first |
+| `Round1/activity1_idea.txt` | **Asha Saathi** — voice-first visit log for India's ASHA health workers (Healthcare track). Four labelled sections matching the form and AI rubric. | 436 (within 50–500) | Drafted — submit first |
 | `Round1/activity2_prompt.txt` | Build prompt for a mobile-web voice documentation prototype: flow, Hindi/Bhojpuri handling, offline sync, deterministic demo fallback. | — | Drafted — paste after Activity 1 |
 | `Round1/activity3_impact.txt` | Beneficiaries, what changes, metrics, and a 4-week pilot plan. | — | Drafted — paste after Activity 2 |
 
