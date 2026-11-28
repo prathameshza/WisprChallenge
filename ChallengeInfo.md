@@ -50,11 +50,13 @@ The public website and the live participant dashboard disagree by a few days:
 | Milestone | Official website | Participant dashboard (27 Nov) |
 | --- | --- | --- |
 | Round 1 closes | 26 Nov | **29 Nov, 11:59 pm** |
-| Round 2 build submission | 29 Nov | **30 Nov** |
+| Round 2 build submission | 29 Nov | **30 Nov, 11:59 pm** |
 | Shortlist announced | 2 Dec | 2 Dec |
 | Finale | 13 Dec | 13 Dec |
 
-**Treat the dashboard as the source of truth for your account** (it is the live countdown you see). The website figures may be from an earlier schedule. Re-check the dashboard countdown before each submission.
+**Treat the dashboard as the source of truth for your account.** Round 1 is now **complete** (all three activities passed) and Round 2 is unlocked. The dashboard shows the build submission closing **30 Nov, 11:59 pm**. The website's 29 Nov figure is from an earlier schedule.
+
+> Round 1 is **not scored** and has no effect on the Round 2 score. Completing it only unlocks Round 2.
 
 ### Round 1 — Warm-up (five Nov → late Nov)
 
@@ -64,12 +66,38 @@ Three short activities that open one after another: **Idea → Prompt → Impact
 - Official opening dates: Idea **5 Nov**, Prompt **13 Nov**, Impact **20 Nov**.
 - Your dashboard shows all three due **29 Nov, 11:59 pm**.
 
-### Round 2 — The build (27 Nov → 29/30 Nov)
+### Round 2 — The build (27 → 30 Nov)
 
-- **One problem statement for everyone**, rooted in a real Indian need, revealed **27 Nov**.
-- Build your answer by voice, solo or in a team of up to 3.
-- Includes an **online masterclass with Wispr** (your dashboard marks the 25 Nov masterclass *From idea to prototype* as completed; recording available soon).
-- Submit your build by **29 Nov (site) / 30 Nov (dashboard)**. Shortlist announced **2 Dec**.
+**Goal:** build a **working voice-first prototype for India** — one core flow that works end to end, not a full product. The main task in the product must be done **by speaking**: think of something people in India do today by typing, tapping or filling forms, and make it work by voice.
+
+Choose one theme and a real problem within it. You may **extend your Round 1 idea or start a new one** — there is **no common problem statement**.
+
+Themes: public infrastructure and civic services · healthcare access · inclusive education · livelihoods and small business · everyday access for all.
+
+**Deadline:** one submission per team, by **30 Nov, 11:59 pm**. A draft that is never submitted is submitted automatically at the deadline.
+
+#### What you must submit
+
+1. **Code on GitHub** — public repo, and it must start **without any secret keys**.
+2. **YouTube demo** — public or unlisted, **up to 3 minutes**, showing the product working. Vimeo / Google Drive links are rejected.
+3. **Pitch deck (PDF)** — at most **30 pages / 10 MB**. Only the text is read, not the images.
+4. **Live link** — optional small bonus; never a reason to fail. You host it yourself; it must be a public URL showing the same prototype and stay reachable during evaluation.
+
+#### Hard requirements
+
+- **Any tech stack is allowed**, but the app must run with **`docker compose up`**. No specific template is required.
+- Add a **`.env.example`** listing every environment variable with placeholder values. **Do not commit real keys.**
+- The app must start with `docker compose up` and show its main screen **even without a `.env` file or real keys**. A feature needing a key should simply show **"key not set"**.
+- The deck must cover: problem and solution, addressable market, **third-party dependencies (voice providers, models, APIs) with cost or availability risks**, and go-to-market plan.
+- Repo stays public until Round 3 ends if shortlisted, otherwise at least until Round 2 results.
+
+#### Submission behaviour
+
+Submit is final once verified. After clicking Submit, links and deck are checked within about a minute. If something fails (repo not public, video private or too long, etc.) it goes back to draft and the submitter gets an email to fix and resubmit before the deadline. Once verified, it cannot be changed.
+
+#### Important: no Wispr API is required
+
+Wispr Flow is a tool for **dictating while you build** — not a runtime API your product must use. The rules allow any speech provider or none: the browser's built-in **Web Speech API (`SpeechRecognition`)** works with no key at all. If you add a provider later, declare it in the deck with cost/availability risk and handle missing keys gracefully. The "starts without secret keys" rule is designed exactly for this.
 
 ### Round 3 — Finale (13 Dec)
 
@@ -139,7 +167,9 @@ Describe **who benefits**, **what changes for them**, and **how you would know**
 - Current team: **Prathamesh's team** — Owner · **2 joined**.
 - **Free to enter.**
 - No file uploads in Round 1 — text only.
-- All three Round 1 activities must pass before Round 2 unlocks.
+- All three Round 1 activities must pass before Round 2 unlocks; Round 1 itself is **not scored**.
+- Round 2: **one submission per team**, by **30 Nov, 11:59 pm**. Who submits for the team is up to the team.
+- Repo must be public; the YouTube demo must be public or unlisted and ≤3 minutes; the deck PDF ≤30 pages / 10 MB.
 
 ---
 
@@ -188,12 +218,17 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
 │   ├── activity2_prompt.txt  # Activity 02 — AI app-builder prompt (ready when unlocked)
 │   └── activity3_impact.txt  # Activity 03 — beneficiaries, change, metrics (ready when unlocked)
 └── Round2/                   # separate local git repo (own remote TBD)
+    ├── Dockerfile            # multi-stage Vite build + nginx serve
+    ├── compose.yaml          # docker compose up --build
+    ├── nginx.conf            # SPA fallback
+    ├── .dockerignore
+    ├── .env.example          # placeholders only, no real keys
     ├── dist/                 # build output (generated, gitignored)
     ├── public/               # static assets (favicon.svg, icons.svg)
     ├── src/                  # app source (blank placeholder)
     ├── index.html
     ├── package.json
-    ├── README.md             # setup + Vercel deployment notes
+    ├── README.md             # setup + Docker/Vercel notes
     └── vite.config.ts        # default Vite config
 ```
 
@@ -211,18 +246,27 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
 
 - `npm run build` → type-checks and emits the site into `Round2/dist/` (gitignored).
 - Default Vite config — no `base` or `outDir` overrides, no `.nojekyll`, no `docs/` folder.
-- Hosting will be on **Vercel** later; Vercel detects Vite automatically and builds with `npm run build` into `dist/`. Environment variables can be set in the Vercel project settings when needed.
-- Implementation is on hold until the Round 2 problem statement is shared.
+- `docker compose up --build` serves the app at `http://localhost:8080` via multi-stage `Dockerfile` + `nginx:alpine`. Compose syntax validated; full image build not run locally (Docker daemon unavailable here).
+- `.env.example` has placeholders only. The app must start with **no `.env` and no keys**, showing its main screen; missing-key features show "key not set".
+- Voice input plan: browser **Web Speech API** first (no key, no provider dependency). Wispr's API is **not** required and is not available — Wispr Flow is only a building/dictation tool.
+- Hosting: **Vercel** later for the optional live link; Vercel detects Vite automatically and env vars go in project settings. The repo + Docker Compose are the mandatory submission.
+- There is **no common Round 2 problem statement** — extend the Asha Saathi idea or pick a new one in any of the five themes. Implementation details still to be confirmed.
 
 ---
 
 ## 10. Submission checklist
 
-1. [ ] Confirm both teammates are in **Prathamesh's team** — the team locks on the first submit.
-2. [ ] Copy `Round1/activity1_idea.txt` into the **Idea** box and submit (this locks the team).
-3. [ ] Activity 02 unlocks → copy `Round1/activity2_prompt.txt` and submit.
-4. [ ] Activity 03 unlocks → copy `Round1/activity3_impact.txt` and submit.
-5. [ ] Round 1 complete → Round 2 unlocks → build and submit the prototype before the dashboard's **29/30 Nov** deadline.
-6. [ ] Implement the Round 2 build in `Round2/`, verify with `npm run build`, push to GitHub, and deploy the repo on Vercel.
+1. [x] Confirm teammates in **Prathamesh's team** — team locked after first Round 1 submit.
+2. [x] Activity 01 — Idea submitted.
+3. [x] Activity 02 — Prompt passed.
+4. [x] Activity 03 — Impact passed. **Round 1 complete (not scored).**
+5. [ ] Decide the Round 2 idea and theme (Asha Saathi / Healthcare, or something new).
+6. [ ] Implement one end-to-end voice-first flow in `Round2/`.
+7. [ ] Verify `npm run build` and `docker compose up --build` locally (must work with no `.env`, no keys).
+8. [ ] Push the repo publicly with `.env.example` (never real keys).
+9. [ ] Record a ≤3-minute public/unlisted YouTube demo.
+10. [ ] Write the pitch-deck PDF (≤30 pages, ≤10 MB; problem, users, market, dependencies + risks, go-to-market).
+11. [ ] Optional: deploy on Vercel for a public live link.
+12. [ ] Submit once before **30 Nov, 11:59 pm** — a draft is auto-submitted at the deadline.
 
-The blank `Round2/` scaffold is already in place and awaiting the Round 2 problem statement / implementation instructions.
+The blank `Round2/` scaffold is in place with Docker Compose ready; implementation details still to be confirmed.
