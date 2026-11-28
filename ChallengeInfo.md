@@ -246,6 +246,7 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
 
 - `npm run build` → type-checks and emits the site into `Round2/docs/`, which is **committed** and used as the GitHub Pages source. `base: './'` keeps asset URLs relative; `public/.nojekyll` is included.
 - End-to-end flow: speak a visit in **English or हिंदी** (the demo's only two language options) → live transcript → rule-based Hindi/romanized/English parser → structured fields + danger flags → spoken follow-up → read-back → save to localStorage → timeline with urgent badges and offline-sync state. Sample and typed fallbacks keep the demo working where Web Speech is unavailable.
+- **Session mode** (the useful addition): log multiple visits on one round, then **Finish & generate report** — a daily report with total visits, urgent referrals, symptom counts and a visit log, with copy / download `.txt` / print-to-PDF. This matches the real ASHA workflow of 20–30 doorstep visits followed by an end-of-day report to the ANM.
 - Voice input is **browser Web Speech API** — no key, no provider dependency. Wispr's API is not required and is unavailable; Wispr Flow is only a building/dictation tool.
 - `docker compose up --build` serves the built `docs/` at `http://localhost:8080` via multi-stage `Dockerfile` + `nginx:alpine`. Compose syntax validated; full image build not run locally (Docker daemon unavailable here).
 - `.env.example` has placeholders only. The app starts with **no `.env` and no keys** and shows its main screen.
