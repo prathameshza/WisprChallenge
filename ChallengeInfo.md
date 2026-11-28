@@ -245,7 +245,7 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
 `Round2/` implements **Asha Saathi** (Round 1 idea, Healthcare track) as a Vite + React + TS app in its own local git repo on `main` (no remote yet).
 
 - `npm run build` → type-checks and emits the site into `Round2/docs/`, which is **committed** and used as the GitHub Pages source. `base: './'` keeps asset URLs relative; `public/.nojekyll` is included.
-- End-to-end flow: speak a visit → live transcript → rule-based Hindi/Bhojpuri + romanized parser → structured fields + danger flags → spoken follow-up → read-back → save to localStorage → timeline with urgent badges and offline-sync state. Sample and typed fallbacks keep the demo working where Web Speech is unavailable.
+- End-to-end flow: speak a visit in **English or हिंदी** (the demo's only two language options) → live transcript → rule-based Hindi/romanized/English parser → structured fields + danger flags → spoken follow-up → read-back → save to localStorage → timeline with urgent badges and offline-sync state. Sample and typed fallbacks keep the demo working where Web Speech is unavailable.
 - Voice input is **browser Web Speech API** — no key, no provider dependency. Wispr's API is not required and is unavailable; Wispr Flow is only a building/dictation tool.
 - `docker compose up --build` serves the built `docs/` at `http://localhost:8080` via multi-stage `Dockerfile` + `nginx:alpine`. Compose syntax validated; full image build not run locally (Docker daemon unavailable here).
 - `.env.example` has placeholders only. The app starts with **no `.env` and no keys** and shows its main screen.
