@@ -222,14 +222,14 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
     ├── compose.yaml          # docker compose up --build
     ├── nginx.conf            # SPA fallback
     ├── .dockerignore
+    ├── docs/                 # build output + GitHub Pages source (committed)
     ├── .env.example          # placeholders only, no real keys
-    ├── dist/                 # build output (generated, gitignored)
-    ├── public/               # static assets (favicon.svg, icons.svg)
-    ├── src/                  # app source (blank placeholder)
+    ├── public/               # static assets + .nojekyll
+    ├── src/                  # App.tsx, parser.ts, speech.ts, types.ts, index.css
     ├── index.html
     ├── package.json
-    ├── README.md             # setup + Docker/Vercel notes
-    └── vite.config.ts        # default Vite config
+    ├── README.md             # setup + Docker/Pages notes
+    └── vite.config.ts        # base './', outDir 'docs'
 ```
 
 ### File contents at a glance
@@ -242,15 +242,14 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
 
 ### Round 2 workspace
 
-`Round2/` is a **blank Vite + React + TypeScript** project (create-vite latest: Vite 8 / React 19 / TypeScript 7). It has its own local git repo on `main` with no remote yet.
+`Round2/` implements **Asha Saathi** (Round 1 idea, Healthcare track) as a Vite + React + TS app in its own local git repo on `main` (no remote yet).
 
-- `npm run build` → type-checks and emits the site into `Round2/dist/` (gitignored).
-- Default Vite config — no `base` or `outDir` overrides, no `.nojekyll`, no `docs/` folder.
-- `docker compose up --build` serves the app at `http://localhost:8080` via multi-stage `Dockerfile` + `nginx:alpine`. Compose syntax validated; full image build not run locally (Docker daemon unavailable here).
-- `.env.example` has placeholders only. The app must start with **no `.env` and no keys**, showing its main screen; missing-key features show "key not set".
-- Voice input plan: browser **Web Speech API** first (no key, no provider dependency). Wispr's API is **not** required and is not available — Wispr Flow is only a building/dictation tool.
-- Hosting: **Vercel** later for the optional live link; Vercel detects Vite automatically and env vars go in project settings. The repo + Docker Compose are the mandatory submission.
-- There is **no common Round 2 problem statement** — extend the Asha Saathi idea or pick a new one in any of the five themes. Implementation details still to be confirmed.
+- `npm run build` → type-checks and emits the site into `Round2/docs/`, which is **committed** and used as the GitHub Pages source. `base: './'` keeps asset URLs relative; `public/.nojekyll` is included.
+- End-to-end flow: speak a visit → live transcript → rule-based Hindi/Bhojpuri + romanized parser → structured fields + danger flags → spoken follow-up → read-back → save to localStorage → timeline with urgent badges and offline-sync state. Sample and typed fallbacks keep the demo working where Web Speech is unavailable.
+- Voice input is **browser Web Speech API** — no key, no provider dependency. Wispr's API is not required and is unavailable; Wispr Flow is only a building/dictation tool.
+- `docker compose up --build` serves the built `docs/` at `http://localhost:8080` via multi-stage `Dockerfile` + `nginx:alpine`. Compose syntax validated; full image build not run locally (Docker daemon unavailable here).
+- `.env.example` has placeholders only. The app starts with **no `.env` and no keys** and shows its main screen.
+- Optional live link: GitHub Pages from `main / docs` → `https://<username>.github.io/<repo>/`. The repo + Docker Compose remain the mandatory submission.
 
 ---
 
@@ -260,13 +259,11 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
 2. [x] Activity 01 — Idea submitted.
 3. [x] Activity 02 — Prompt passed.
 4. [x] Activity 03 — Impact passed. **Round 1 complete (not scored).**
-5. [ ] Decide the Round 2 idea and theme (Asha Saathi / Healthcare, or something new).
-6. [ ] Implement one end-to-end voice-first flow in `Round2/`.
-7. [ ] Verify `npm run build` and `docker compose up --build` locally (must work with no `.env`, no keys).
+5. [x] Idea chosen: **Asha Saathi / Healthcare** (the Round 1 idea).
+6. [x] Implemented one end-to-end voice-first flow in `Round2/`.
+7. [ ] Verify `npm run build` and `docker compose up --build` locally (must work with no `.env`, no keys). Build passes; Compose syntax validated.
 8. [ ] Push the repo publicly with `.env.example` (never real keys).
 9. [ ] Record a ≤3-minute public/unlisted YouTube demo.
 10. [ ] Write the pitch-deck PDF (≤30 pages, ≤10 MB; problem, users, market, dependencies + risks, go-to-market).
-11. [ ] Optional: deploy on Vercel for a public live link.
+11. [ ] Optional: enable GitHub Pages on `main / docs` for the public live link.
 12. [ ] Submit once before **30 Nov, 11:59 pm** — a draft is auto-submitted at the deadline.
-
-The blank `Round2/` scaffold is in place with Docker Compose ready; implementation details still to be confirmed.
