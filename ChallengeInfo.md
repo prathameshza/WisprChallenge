@@ -211,13 +211,13 @@ Describe **who benefits**, **what changes for them**, and **how you would know**
 
 ```
 Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChallenge
-├── .gitignore                # ignores Round2/ (it is a separate project)
+├── .gitignore                # ignores node_modules only
 ├── ChallengeInfo.md          # This file — verified brief, rules, dates, rewards, status
 ├── Round1/
 │   ├── activity1_idea.txt    # Activity 01 — 50–500 word idea (ready to paste)
 │   ├── activity2_prompt.txt  # Activity 02 — AI app-builder prompt (ready when unlocked)
 │   └── activity3_impact.txt  # Activity 03 — beneficiaries, change, metrics (ready when unlocked)
-└── Round2/                   # separate local git repo (own remote TBD)
+└── Round2/                   # Vite app, tracked in this same WisprChallenge repo
     ├── Dockerfile            # multi-stage Vite build + nginx serve
     ├── compose.yaml          # docker compose up --build
     ├── nginx.conf            # SPA fallback
@@ -242,7 +242,7 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
 
 ### Round 2 workspace
 
-`Round2/` implements **Asha Saathi** (Round 1 idea, Healthcare track) as a Vite + React + TS app in its own local git repo on `main` (no remote yet).
+`Round2/` implements **Asha Saathi** (Round 1 idea, Healthcare track) as a Vite + React + TS app tracked in this same `WisprChallenge` GitHub repo.
 
 - `npm run build` → type-checks and emits the site into `Round2/docs/`, which is **committed** and used as the GitHub Pages source. `base: './'` keeps asset URLs relative; `public/.nojekyll` is included.
 - End-to-end flow: speak a visit in **English or हिंदी** (the demo's only two language options) → live transcript → rule-based Hindi/romanized/English parser → structured fields + danger flags → spoken follow-up → read-back → save to localStorage → timeline with urgent badges and offline-sync state. Sample and typed fallbacks keep the demo working where Web Speech is unavailable.

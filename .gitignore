@@ -1,5 +1,6 @@
-# Round 2 is a separate project with its own git repo / GitHub Pages site
-Round2/
+# Dependencies (the app lives in Round2/)
+Round2/node_modules/
+node_modules/
 
 # OS / editor noise
 .DS_Store
