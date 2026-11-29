@@ -213,6 +213,8 @@ Describe **who benefits**, **what changes for them**, and **how you would know**
 Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChallenge
 ├── .gitignore                # ignores node_modules only
 ├── ChallengeInfo.md          # This file — verified brief, rules, dates, rewards, status
+├── build-docs.ps1            # rebuild Vite app and sync Round2/docs -> docs/ for Pages
+├── docs/                     # GitHub Pages source (repo root) — synced copy of Round2/docs
 ├── Round1/
 │   ├── activity1_idea.txt    # Activity 01 — 50–500 word idea (ready to paste)
 │   ├── activity2_prompt.txt  # Activity 02 — AI app-builder prompt (ready when unlocked)
@@ -222,7 +224,7 @@ Wispr_Scaler/                 # git repo → github.com/prathameshza/WisprChalle
     ├── compose.yaml          # docker compose up --build
     ├── nginx.conf            # SPA fallback
     ├── .dockerignore
-    ├── docs/                 # build output + GitHub Pages source (committed)
+    ├── docs/                 # Vite build output (synced to root docs/ by build-docs.ps1)
     ├── .env.example          # placeholders only, no real keys
     ├── public/               # static assets + .nojekyll
     ├── src/                  # App.tsx, parser.ts, speech.ts, types.ts, index.css

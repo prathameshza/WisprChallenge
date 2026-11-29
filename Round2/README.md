@@ -41,13 +41,13 @@ Voice input uses the browser **Web Speech API** (`SpeechRecognition`, free, no k
 
 ## Build output & GitHub Pages
 
-`npm run build` writes the production site to **`docs/`** with relative asset URLs (`base: './'`) and a `.nojekyll` file. To publish the optional live link:
+`npm run build` writes the production site to **`Round2/docs/`** with relative asset URLs (`base: './'`) and a `.nojekyll` file. This app is now a subfolder of the `WisprChallenge` repo, so GitHub Pages must serve the **repo-root** `docs/`:
 
-1. Push this folder to a GitHub repo so `docs/` is at the repo root.
+1. From the repo root run `./build-docs.ps1` — it builds the Vite app and copies `Round2/docs/` to `docs/`.
 2. **Settings → Pages → Deploy from a branch → main / docs**.
-3. Public URL: `https://<username>.github.io/<repo>/`.
+3. Public URL: `https://prathameshza.github.io/WisprChallenge/`.
 
-Commit the regenerated `docs/` folder after every code change — Pages serves what is in git.
+Commit both `Round2/docs/` and the synced root `docs/` after every code change — Pages serves what is in git.
 
 ## Docker Compose (mandatory for Round 2)
 
