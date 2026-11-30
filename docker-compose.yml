@@ -1,0 +1,10 @@
+# Start from the repo root:  docker compose up --build
+# The app opens on http://localhost:3000 and needs no API keys.
+services:
+  app:
+    build:
+      context: ./Round2
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    restart: unless-stopped

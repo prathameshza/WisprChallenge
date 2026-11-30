@@ -37,7 +37,7 @@ Voice input uses the browser **Web Speech API** (`SpeechRecognition`, free, no k
 | `npm run build` | Type-check and build into `docs/` |
 | `npm run preview` | Preview the built `docs/` output |
 | `npm run lint` | Lint with oxlint |
-| `docker compose up --build` | Build and serve at `http://localhost:8080` |
+| `docker compose up --build` | Build and serve at `http://localhost:3000` |
 
 ## Build output & GitHub Pages
 
@@ -59,7 +59,7 @@ Commit both `Round2/docs/` and the synced root `docs/` after every code change �
 Round2/
 ├── docs/             # build output + GitHub Pages source (committed)
 ├── Dockerfile
-├── compose.yaml
+├── docker-compose.yml
 ├── nginx.conf
 ├── .dockerignore
 ├── .env.example
