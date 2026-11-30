@@ -1,0 +1,8 @@
+0s  Asha Sathi. A voice-first visit log for India's frontline health workers.
+12s From the home dashboard, an ASHA worker can start a short voice clip, record a long session, upload an audio file, or see a demo report.
+25s Here is the generated daily report. It lists visits, urgent referrals, symptoms, medicines, red flags to watch, and the full transcript of each visit.
+40s The report can be copied, downloaded as a text file, or printed as a single page PDF.
+51s Every visit is also saved to the supervisor timeline with structured fields and an offline sync state.
+60s Records can be edited inline. Here the patient name is corrected and saved.
+70s Records can also be deleted with confirmation, so the timeline always stays accurate.
+80s Asha Sathi makes speaking the main way to log a home visit, replacing forms and typing with a simple voice note.
